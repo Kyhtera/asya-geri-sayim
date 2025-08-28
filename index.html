@@ -1,169 +1,249 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
-</head>
-<body>
-<p class="p1">&lt;!doctype html&gt;</p>
-<p class="p1">&lt;html lang="tr"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;11 Kasım 2025 Geri Sayım&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="description" content="11 Kasım 2025 için canlı geri sayım sayacı." /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg:#0f1226;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--card:#171a33;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text:#e9ebff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--muted:#a6abff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--accent:#6e76ff;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html,body{height:100%}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(1200px 800px at 70% -20%, #1c2160 0%, var(--bg) 55%),</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>radial-gradient(900px 700px at -10% 120%, #18204b 0%, var(--bg) 60%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color:var(--text); display:flex; align-items:center; justify-content:center; padding:24px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.wrap{max-width:900px; width:100%}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background:rgba(23,26,51,.7);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(8px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border:1px solid rgba(255,255,255,.06);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius:20px; padding:28px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 20px 60px rgba(0,0,0,.35);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1{margin:0 0 10px; font-size:clamp(28px,4vw,40px); line-height:1.15}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>p.lead{margin:0 0 22px; color:var(--muted)}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.grid{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display:grid; gap:14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(4, minmax(90px,1fr));</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.unit{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border:1px solid rgba(255,255,255,.1);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius:14px; padding:18px; text-align:center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.num{font-variant-numeric: tabular-nums; font-size:clamp(28px,6vw,56px); font-weight:700}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.label{margin-top:6px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.info{margin-top:22px; font-size:14px; color:var(--muted)}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.bar{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height:8px; width:100%; background:rgba(255,255,255,.08);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius:999px; overflow:hidden; margin-top:10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.bar &gt; i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),#95a0ff)}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.foot{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chip{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding:8px 12px; border:1px solid rgba(255,255,255,.12);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius:999px; font-size:12px; color:var(--text); text-decoration:none</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.small{font-size:12px; opacity:.8}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width:520px){ .grid{grid-template-columns: repeat(2, 1fr)} }</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="wrap"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="card" role="group" aria-labelledby="title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 id="title"&gt;11 Kasım 2025 Geri Sayım&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="lead"&gt;Hedef: &lt;strong&gt;11 Kasım 2025, 00:00 (GMT+2 — Avrupa/Athens)&lt;/strong&gt;&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid" aria-live="polite"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="unit"&gt;&lt;div class="num" id="d"&gt;–&lt;/div&gt;&lt;div class="label"&gt;Gün&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="unit"&gt;&lt;div class="num" id="h"&gt;–&lt;/div&gt;&lt;div class="label"&gt;Saat&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="unit"&gt;&lt;div class="num" id="m"&gt;–&lt;/div&gt;&lt;div class="label"&gt;Dakika&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="unit"&gt;&lt;div class="num" id="s"&gt;–&lt;/div&gt;&lt;div class="label"&gt;Saniye&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="info" id="status"&gt;Hesaplanıyor…&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bar" aria-label="Aylık ilerleme çubuğu"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;i id="progress"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="foot"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="chip" id="today"&gt;Bugün: —&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="chip"&gt;Zaman dilimi: tarayıcıya göre&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="chip small"&gt;Hazır: Vercel statik dağıtım&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Hedef tarih: 11 Kasım 2025 00:00 (Athens, UTC+02:00)</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const target = new Date("2025-11-11T00:00:00+02:00").getTime();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const dEl = document.getElementById("d");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const hEl = document.getElementById("h");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const mEl = document.getElementById("m");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const sEl = document.getElementById("s");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const statusEl = document.getElementById("status");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const progressEl = document.getElementById("progress");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const todayEl = document.getElementById("today");</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function two(n){ return n.toString().padStart(2,"0"); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function monthProgress(dt){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>// Bulunduğun aya göre ilerleme yüzdesi (görsel olarak hoş)</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const year = dt.getFullYear();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const month = dt.getMonth();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const start = new Date(year, month, 1, 0, 0, 0, 0).getTime();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const end <span class="Apple-converted-space">  </span>= new Date(year, month+1, 1, 0, 0, 0, 0).getTime();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const now <span class="Apple-converted-space">  </span>= dt.getTime();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const pct = Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return pct;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function tick(){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const now = Date.now();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const diff = target - now;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const nowDate = new Date();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>todayEl.textContent = "Bugün: " + nowDate.toLocaleString(undefined, {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>weekday:"long", year:"numeric", month:"long", day:"numeric",</p>
-<p class="p1"><span class="Apple-converted-space">        </span>hour:"2-digit", minute:"2-digit"</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (diff &lt;= 0){</p>
-<p class="p1"><span class="Apple-converted-space">        </span>dEl.textContent = "00";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>hEl.textContent = "00";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>mEl.textContent = "00";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>sEl.textContent = "00";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>statusEl.textContent = "Hedefe ulaşıldı! 🇹🇷";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>progressEl.style.width = "100%";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const sec = Math.floor(diff / 1000);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const days = Math.floor(sec / 86400);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const hours = Math.floor((sec % 86400) / 3600);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const mins = Math.floor((sec % 3600) / 60);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const secs = sec % 60;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>dEl.textContent = days.toString();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>hEl.textContent = two(hours);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>mEl.textContent = two(mins);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>sEl.textContent = two(secs);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const totalDays = Math.ceil((target - new Date("2025-11-01T00:00:00+02:00").getTime()) / 86400000) + 10; // sadece görsel amaçlı değil, aylık bar var</p>
-<p class="p1"><span class="Apple-converted-space">      </span>statusEl.textContent = `Kaldı: ${days} gün, ${two(hours)}:${two(mins)}:${two(secs)}`;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>progressEl.style.width = monthProgress(nowDate).toFixed(2) + "%";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>requestAnimationFrame(() =&gt; {}); // Safari repaint</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>tick();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>setInterval(tick, 1000);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
-</body>
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Asya'nın geri sayımı</title>
+    <meta
+      name="description"
+      content="11 Kasım 2025 için canlı geri sayım sayacı."
+    />
+    <style>
+      :root {
+        --bg: #0f1226;
+        --card: #171a33;
+        --text: #e9ebff;
+        --muted: #a6abff;
+        --accent: #6e76ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          "Helvetica Neue", Arial;
+        background: radial-gradient(
+            1200px 800px at 70% -20%,
+            #1c2160 0%,
+            var(--bg) 55%
+          ),
+          radial-gradient(900px 700px at -10% 120%, #18204b 0%, var(--bg) 60%);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .wrap {
+        max-width: 900px;
+        width: 100%;
+      }
+      .card {
+        background: rgba(23, 26, 51, 0.7);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.15;
+      }
+      p.lead {
+        margin: 0 0 22px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(4, minmax(90px, 1fr));
+      }
+      .unit {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 18px;
+        text-align: center;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(28px, 6vw, 56px);
+        font-weight: 700;
+      }
+      .label {
+        margin-top: 6px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .info {
+        margin-top: 22px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .bar {
+        height: 8px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+      .bar > i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), #95a0ff);
+      }
+      .foot {
+        margin-top: 18px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .small {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      @media (max-width: 520px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card" role="group" aria-labelledby="title">
+        <h1 id="title">Asya'nın tekrar aileye girmesine kalan süre</h1>
+        <p class="lead">
+          Hedef: <strong>11 Kasım 2025, 00:00 (GMT+2 — Türkiye/ANKARA)</strong>
+        </p>
+        <div class="grid" aria-live="polite">
+          <div class="unit">
+            <div class="num" id="d">–</div>
+            <div class="label">Gün</div>
+          </div>
+          <div class="unit">
+            <div class="num" id="h">–</div>
+            <div class="label">Saat</div>
+          </div>
+          <div class="unit">
+            <div class="num" id="m">–</div>
+            <div class="label">Dakika</div>
+          </div>
+          <div class="unit">
+            <div class="num" id="s">–</div>
+            <div class="label">Saniye</div>
+          </div>
+        </div>
+        <div class="info" id="status">Hesaplanıyor…</div>
+        <div class="bar" aria-label="Aylık ilerleme çubuğu">
+          <i id="progress"></i>
+        </div>
+        <div class="foot">
+          <span class="chip" id="today">Bugün: —</span>
+          <span class="chip">Zaman dilimi: tarayıcıya göre</span>
+          <span class="chip small">Hazır: Vercel statik dağıtım</span>
+        </div>
+      </section>
+    </main>
+    <script>
+      // Hedef tarih: 11 Kasım 2025 00:00 (Athens, UTC+02:00)
+      const target = new Date("2025-11-11T00:00:00+02:00").getTime();
+      const dEl = document.getElementById("d");
+      const hEl = document.getElementById("h");
+      const mEl = document.getElementById("m");
+      const sEl = document.getElementById("s");
+      const statusEl = document.getElementById("status");
+      const progressEl = document.getElementById("progress");
+      const todayEl = document.getElementById("today");
+
+      function two(n) {
+        return n.toString().padStart(2, "0");
+      }
+
+      function monthProgress(dt) {
+        // Bulunduğun aya göre ilerleme yüzdesi (görsel olarak hoş)
+        const year = dt.getFullYear();
+        const month = dt.getMonth();
+        const start = new Date(year, month, 1, 0, 0, 0, 0).getTime();
+        const end = new Date(year, month + 1, 1, 0, 0, 0, 0).getTime();
+        const now = dt.getTime();
+        const pct = Math.min(
+          100,
+          Math.max(0, ((now - start) / (end - start)) * 100)
+        );
+        return pct;
+      }
+
+      function tick() {
+        const now = Date.now();
+        const diff = target - now;
+
+        const nowDate = new Date();
+        todayEl.textContent =
+          "Bugün: " +
+          nowDate.toLocaleString(undefined, {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+
+        if (diff <= 0) {
+          dEl.textContent = "00";
+          hEl.textContent = "00";
+          mEl.textContent = "00";
+          sEl.textContent = "00";
+          statusEl.textContent = "Hedefe ulaşıldı! 🇹🇷";
+          progressEl.style.width = "100%";
+          return;
+        }
+
+        const sec = Math.floor(diff / 1000);
+        const days = Math.floor(sec / 86400);
+        const hours = Math.floor((sec % 86400) / 3600);
+        const mins = Math.floor((sec % 3600) / 60);
+        const secs = sec % 60;
+
+        dEl.textContent = days.toString();
+        hEl.textContent = two(hours);
+        mEl.textContent = two(mins);
+        sEl.textContent = two(secs);
+
+        statusEl.textContent = `Kaldı: ${days} gün, ${two(hours)}:${two(
+          mins
+        )}:${two(secs)}`;
+
+        progressEl.style.width = monthProgress(nowDate).toFixed(2) + "%";
+        requestAnimationFrame(() => {}); // Safari repaint
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    </script>
+  </body>
 </html>
